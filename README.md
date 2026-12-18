@@ -2,7 +2,7 @@
 
 _A curated reading list for engineers building AI agents, with an emphasis on coding agents._
 
-Last reviewed November 29, 2026.
+Last reviewed December 17, 2026.
 
 A small set of sources keeps resurfacing across much of the writing about AI agents. This list collects them for engineers building agents on large language models, with an emphasis on coding agents. It is a curated list, not a survey. Each entry explains what the source contributes and, where useful, how it was received: who relies on it, where the endorsement is qualified, and where the strongest objections come from. A note on the selection defines a rough scale for weighing each entry's claims.
 
@@ -32,9 +32,9 @@ The later sections cover the ideas and constraints that building agents depends 
 
 ## The engineering guides
 
-Two provider guides open this section, covering the same design space in different ways. Anthropic's guide is a taxonomy: three building blocks, five workflow patterns, and a clear distinction between workflows and agents. The taxonomy is framework-independent. Workflows fix control flow in code; agents leave control flow to the model. OpenAI's guide is a build manual: three pillars (model, tools, and instructions), orchestration from a single agent to decentralized handoffs, the OpenAI Agents SDK, and guardrails on agent behavior.
+The section opens with provider guides from Anthropic and OpenAI, covering the same design space in different ways. Anthropic's guide is a taxonomy: three building blocks, five workflow patterns, and a clear distinction between workflows and agents. The taxonomy is framework-independent. Workflows fix control flow in code. Agents leave control flow to the model. OpenAI's guide is a build manual: three pillars (model, tools, and instructions), orchestration from a single agent to decentralized handoffs, the OpenAI Agents SDK, and guardrails on agent behavior.
 
-Both give the same advice: start with the simplest thing that works and add complexity only when it demonstrably helps. Read together, they give you the terms for naming an agent design and the path for building it. The rest of the section follows that vocabulary into production practice, tool design, and dissent.
+The guides give the same advice: start with the simplest thing that works and add complexity only when it demonstrably helps. Read together, they give you the terms for naming an agent design and the path for building it. The rest of the section follows that vocabulary into production practice, tool design, and dissent.
 
 ### Building effective agents
 
@@ -50,9 +50,9 @@ The reception was immediate. On December 20, 2024, the AI blogger Simon Willison
 
 _OpenAI, April 2025; updated January 2026._
 
-[A Practical Guide to Building Agents][openai-guide] is a builder-first guide organized around three agent pillars: model, tools, and instructions. It covers orchestration (single-agent systems, the manager pattern, and decentralized handoffs), guardrails, and the OpenAI Agents SDK. It defines an agent as a system that manages its own workflow execution. Its central advice is to start with a single agent and add multi-agent complexity only when the task demands it. It complements Anthropic's guide with operational and safety depth.
+[A Practical Guide to Building Agents][openai-guide] is a builder-first guide organized around three agent pillars: model, tools, and instructions. It covers orchestration (single-agent systems, the manager pattern, and decentralized handoffs), guardrails, and the OpenAI Agents SDK. It defines an agent as a system that manages its own workflow execution. OpenAI's central advice is to start with a single agent and add multi-agent complexity only when the task demands it. The guide complements Anthropic's with operational and safety depth.
 
-Read it alongside Anthropic's guide as the second core provider document. Where Anthropic names the workflow patterns, OpenAI frames the same design space around pillars and orchestration. Together they cover much of what a team encounters.
+Read it alongside Anthropic's guide as a core provider document. Where Anthropic names the workflow patterns, OpenAI frames the same design space around pillars and orchestration. Together they cover much of what a team encounters.
 
 ### How we built our multi-agent research system
 
@@ -88,13 +88,13 @@ Anthropic's multi-agent post came out the next day, which Yan noted as coinciden
 
 ### Supporting artifacts
 
-The preceding entries set out the main positions on agent design and orchestration. Two supporting artifacts round out the design space. The [Building Effective Agents Cookbook][agents-cookbook] holds minimal reference implementations of the workflows that the Anthropic post describes. Dexter Horthy's [12 Factor Agents][12-factor-agents] turns the single-threaded preference into a practical checklist.
+The preceding entries set out the main positions on agent design and orchestration. Supporting artifacts round out the design space. The [Building Effective Agents Cookbook][agents-cookbook] holds minimal reference implementations of the workflows that the Anthropic post describes. Dexter Horthy's [12 Factor Agents][12-factor-agents] turns the single-threaded preference into a practical checklist.
 
 ## The harness
 
-Where the engineering guides describe how to design an agent, harness engineering describes everything around the model that makes it useful in production. The harness includes the tools, memory, context management, orchestration, and verification loops that turn a capable model into a reliable tool. LangChain's definition is a useful shorthand: an agent is a model plus a harness. The working claim in this section is that reliability comes from the model-harness system. The harness is where many practical gains are available, but its components are model-specific and can be absorbed as models improve.
+Where the engineering guides describe how to design an agent, harness engineering describes everything around the model that makes it useful in production. The harness includes the tools, memory, context management, orchestration, and verification loops that turn a capable model into a reliable tool. LangChain's definition is a working shorthand: an agent is a model plus a harness. The working claim in this section is that reliability comes from the model-harness system. The harness is where many practical gains are available, but its components are model-specific and can be absorbed as models improve.
 
-Mitchell Hashimoto's post popularized the term in February 2026, and OpenAI and Anthropic adopted it within months. The following sources define the discipline and show what building a harness involves. They close with Anthropic's two posts. Together they show the discipline's range: one predates the term itself, and the other demonstrates how much harness design can change an outcome.
+Mitchell Hashimoto's post popularized the term in February 2026, and OpenAI and Anthropic adopted it within months. The following sources define the discipline and show what building a harness involves. They close with Anthropic's posts. Together they show the discipline's range: one predates the term itself, and another demonstrates how much harness design can change an outcome.
 
 ### My AI Adoption Journey
 
@@ -112,7 +112,7 @@ OpenAI's [Harness engineering: leveraging Codex in an agent-first world][openai-
 
 Humans work at a higher layer of abstraction: they prioritize work, translate user feedback into acceptance criteria, and validate outcomes. When an agent cannot complete a task, the team treats it as a signal of a missing tool, guardrail, or piece of documentation. The team then feeds that fix back into the repository.
 
-It closes with a line that captures the approach: building software still demands discipline, but the discipline shows up more in the scaffolding than in the code. The post reports that the team built the product in roughly one-tenth the time it would have taken by hand. That figure is the team's own estimate from a single internal beta, not a controlled benchmark.
+It closes by arguing that building software still demands discipline, but more of that discipline appears in the scaffolding than in the code. The post reports that the team built the product in roughly one-tenth the time it would have taken by hand. That figure is the team's own estimate from a single internal beta, not a controlled benchmark.
 
 ### The Anatomy of an Agent Harness
 
@@ -142,21 +142,13 @@ _Andrej Karpathy, gist.github.com, April 2026._
 
 That schema is the `AGENTS.md` or `CLAUDE.md` file telling the agent how to maintain the rest. Karpathy's formulation is that Obsidian is the IDE, the LLM the programmer, and the wiki the codebase. He traces the lineage to Vannevar Bush's Memex (1945). The pattern is a disciplined form of the note-taking that Anthropic's long-running harness depends on.
 
-As of November 2026, the gist has more than 5,000 stars. Independent implementations followed in Python and Elixir, and the pattern is packaged as an unofficial Agent Skills skill for Claude Code, Cursor, and Codex. Commenters describe running it for client work, codebase documentation, and research corpora. The pattern makes a claim that runs through this section: a maintained artifact around the model grows in value. A fresh prompt each time starts from nothing.
+As of November 2026, the gist shows 5,000+ stars. Independent implementations followed in Python and other languages, and the pattern is packaged as an unofficial Agent Skills skill for Claude Code, Cursor, and Codex. Commenters describe running it for client work, codebase documentation, and research corpora. The pattern makes a claim that runs through this section: a maintained artifact around the model grows in value. A fresh prompt each time starts from nothing.
 
 Three limits are worth naming. Karpathy scopes the pattern to moderate scale, where a plain index file replaces embedding-based retrieval.
 
-More pointedly, the artifact can be correct and still go unused. One commenter ran a small controlled experiment on whether a saved decision carries into the next coding session. When the decision was written only to the wiki, it carried over in 0 of 8 runs. Only adding prompt excerpts and an edit-time rule gate brought the figure to 8 of 8. A lesson that does not reach the point where the agent decides changes nothing.
+More pointedly, the artifact can be correct and still go unused. One commenter ran a small controlled experiment on whether a saved decision carries into the next coding session. When the decision was written only to the wiki, it carried over in zero of eight runs. Adding prompt excerpts raised that to four of eight, adding an edit-time rule gate raised it to seven of eight, and adding both reached eight of eight. A lesson that does not reach the point where the agent decides changes nothing.
 
 One commenter also argues that truth maintenance, not drafting, is the hard part. Models quietly fail to update pages and flag contradictions, so stale claims and false consistency can accumulate without being obvious.
-
-### DSPy
-
-_Omar Khattab et al., Stanford NLP, ICLR 2024._
-
-[DSPy][dspy] is a programming model that replaces hand-crafted prompt templates with declarative modules and a compiler that optimizes entire pipelines automatically. A DSPy program declares signatures (input-output behavior) and composes them into modules (analogous to neural network layers). Teleprompters (optimizers) tune prompts and few-shot examples against a metric. After a few minutes of compilation, a few lines of DSPy outperform standard few-shot prompting by over 25% on GPT-3.5 and by 65% on Llama 2 13B Chat. The same programs beat pipelines built with expert-created demonstrations by up to 46%. The framework supports a broad ecosystem covering _retrieval-augmented generation_ pipelines, agent loops, and information extraction.
-
-It is a widely cited source on systematic pipeline optimization, and its programming-not-prompting model is a common way to build maintainable agent systems. DSPy treats compilation as a replacement for manual prompt engineering, the same instinct behind the harness discipline's emphasis on tooling over hand-tuned prompts.
 
 ### Effective harnesses for long-running agents
 
@@ -188,7 +180,7 @@ _Sayash Kapoor et al., TMLR, 2025._
 
 Sayash Kapoor et al.'s [AI Agents That Matter][agents-matter] argues that agent evaluation needs to account for cost, reproducibility, and real-world utility, not only benchmark accuracy. It critiques common practices such as comparing agents without controlling for cost and reporting results that are hard to reproduce. It proposes a framework for evaluating agents under realistic budgets.
 
-The paper is a useful corrective to leaderboard-driven claims, and Stanford's Engineering AI Agents course assigns it in its first week. Its focus on cost and reproducibility complements the harness literature's emphasis on verification loops.
+The paper corrects leaderboard-driven claims, and Stanford's Engineering AI Agents course assigns it in its first week. Its focus on cost and reproducibility complements the harness literature's emphasis on verification loops.
 
 ### Demystifying evals for AI agents
 
@@ -202,9 +194,9 @@ The guide complements AI Agents That Matter with an implementation-oriented view
 
 _Mike A. Merrill et al., ICLR 2026._
 
-Mike A. Merrill et al.'s [Terminal-Bench][terminal-bench] introduces Terminal-Bench 2.0, a benchmark of 89 hard, realistic tasks in terminal environments. Each task has a unique environment, a human-written solution, and tests for verification. When the paper was published, frontier systems scored below 65%. As of November 2026, top systems score above 70% on Terminal-Bench 2.0. A 2.1 revision fixes 28 of the 89 tasks.
+Mike A. Merrill et al.'s [Terminal-Bench][terminal-bench] introduces Terminal-Bench 2.0, a benchmark of 89 hard, realistic tasks in terminal environments. Each task has a unique environment, a human-written solution, and tests for verification. When the paper was published, frontier systems scored below 65%. A 2.1 revision in May 2026 fixed issues in 28 of the 89 tasks. The [Terminal-Bench 2.1 release post][terminal-bench-2-1] reports representative agent-model pairs scoring from 36.9% to 79.1% on the revised tasks. On 2.0, the same pairs scored from 37.8% to 76.0%. The benchmark has since been revised: the [Terminal-Bench blog][terminal-bench-blog] lists 3.0 (July 2026), 4.0 (August), and 4.1 (November).
 
-The benchmark is designed to measure long-horizon terminal work rather than single-turn coding, which makes it a useful complement to SWE-bench. It is also a reminder that benchmark scores depend on the harness: the same model can perform differently under a different agent loop.
+The benchmark is designed to measure long-horizon terminal work rather than single-turn coding, which makes it a complement to SWE-bench. It is also a reminder that benchmark scores depend on the harness: the same model can perform differently under a different agent loop.
 
 ### τ²-Bench
 
@@ -212,17 +204,17 @@ _Victor Barres et al., ICML 2026._
 
 Victor Barres et al.'s [τ²-Bench][tau2-bench] evaluates conversational agents in a dual-control environment, where the user as well as the agent can use tools to change a shared world. It models a Telecom support domain as a cooperative, partially observable decision process. It adds a compositional task generator, a user simulator constrained by the environment, and error analysis that separates reasoning failures from communication and coordination failures.
 
-The benchmark fills a gap that single-control benchmarks leave open. Many production agents, from technical support to booking, must guide a user through actions rather than act alone. Performance drops sharply when agents move from no-user to dual-control settings, which makes the benchmark a useful measure of the coordination work that agent evaluations often miss.
+The benchmark fills a gap that single-control benchmarks leave open. Many production agents, from technical support to booking, must guide a user through actions rather than act alone. Performance drops sharply when agents move from no-user to dual-control settings, which makes the benchmark a measure of the coordination work that agent evaluations often miss.
 
 ## Foundational methods
 
-The following sources begin with an overview of the field and then move through reasoning, retrieval, tool use, and code-as-reasoning. They are the methods and concepts that agent systems build on.
+The following sources begin with an overview of the field and then move through reasoning, retrieval, tool use, code-as-reasoning, and pipeline optimization. They are the methods and concepts that agent systems build on.
 
 ### LLM Powered Autonomous Agents
 
 _Lilian Weng, June 2023._
 
-Lilian Weng's [LLM Powered Autonomous Agents][weng] is a well-known overview of agent architecture. Weng frames an agent as an LLM core with three surrounding components: planning, memory, and tool use. Planning covers subgoal decomposition and reflection. Memory covers short-term context and long-term stores. Tool use covers external APIs and code execution. She shows how each component was assembled from earlier research. Written while she was at OpenAI, it is a common starting point for engineers.
+Lilian Weng's [LLM Powered Autonomous Agents][weng] is an overview of agent architecture. Weng frames an agent as an LLM core with three surrounding components: planning, memory, and tool use. Planning covers subgoal decomposition and reflection. Memory covers short-term context and long-term stores. Tool use covers external APIs and code execution. She shows how each component was assembled from earlier research. Written while she was at OpenAI, it is a common starting point for engineers.
 
 The framing it named—planning, memory, and tool use—became a common vocabulary.
 
@@ -240,7 +232,7 @@ _Xuezhi Wang et al., Google Research, ICLR 2023._
 
 Xuezhi Wang et al.'s [Self-Consistency][self-consistency] improves chain-of-thought by sampling multiple reasoning paths and selecting the most consistent answer. It reduces variance without additional training.
 
-It remains a foundational reference on sampling-based verification, a core technique in reasoning and in some evaluator patterns.
+It remains a reference on sampling-based verification, a technique used in reasoning pipelines and some evaluator patterns.
 
 ### ReAct
 
@@ -254,9 +246,9 @@ Many agent frameworks descend from this paper. Its loop is a common shape for ag
 
 _Shunyu Yao et al., Princeton and Google Research, NeurIPS 2023._
 
-Shunyu Yao et al.'s [Tree of Thoughts][tot] extends chain-of-thought into a tree search over multiple reasoning paths. It generates candidates, self-evaluates states, and backtracks from dead ends. On Game of 24, GPT-4 with chain-of-thought solves 4% of tasks; with tree search it reaches 74%.
+Shunyu Yao et al.'s [Tree of Thoughts][tot] extends chain-of-thought into a tree search over multiple reasoning paths. It generates candidates, self-evaluates states, and backtracks from dead ends. On Game of 24, GPT-4 with chain-of-thought solves 4% of tasks, and with tree search it reaches 74%.
 
-It remains a central reference on planning and search-intensive reasoning. It also supports the argument that single-path reasoning is not enough.
+It remains a reference on planning and search-intensive reasoning, and it supports the argument that single-path reasoning is not enough.
 
 ### Reflexion
 
@@ -272,7 +264,7 @@ _Patrick Lewis et al., Meta AI, NeurIPS 2020._
 
 Patrick Lewis et al.'s [Retrieval-Augmented Generation][rag] introduces the retriever-reader architecture that grounds LLM outputs in external knowledge. It established a common approach to grounding outputs and reducing hallucination in knowledge-intensive tasks.
 
-This paper is an early foundation for grounding, a common way agents connect to enterprise data.
+This paper is an early foundation for grounding. It predates tool-calling agents, so its grounding path is retrieval over external documents rather than tool use.
 
 ### Lost in the Middle
 
@@ -280,7 +272,7 @@ _Nelson F. Liu et al., TACL, 2024._
 
 Nelson F. Liu et al.'s [Lost in the Middle][lost-in-the-middle] shows that language models use long contexts unevenly. Information near the beginning and end of the context is recalled more reliably than information in the middle, even for models with large context windows. The effect persists across tasks and model families.
 
-The paper is a primary source for context-engineering practices such as reordering, compaction, and retrieval. It is also a useful check on the assumption that a larger context window removes the need to curate what enters it.
+The paper is a primary source for context-engineering practices such as reordering, compaction, and retrieval. It is also a check on the assumption that a larger context window removes the need to curate what enters it.
 
 ### Gorilla
 
@@ -288,7 +280,7 @@ _Shishir G. Patil et al., UC Berkeley, NeurIPS 2024._
 
 Shishir G. Patil et al.'s [Gorilla][gorilla] shows that LLMs can learn to call large sets of APIs accurately. It combines retrieval over API documentation with fine-tuning, and introduces APIBench to measure API-call correctness. The resulting models outperform larger general-purpose models on API calls and are less prone to hallucinated arguments.
 
-Gorilla addresses the gap between a model's parametric knowledge and rapidly changing APIs, a central problem for tool-using agents. It is a useful foundation for modern function calling, where API schemas and retrieval matter as much as the model's parametric knowledge.
+Gorilla addresses the gap between a model's parametric knowledge and rapidly changing APIs, a central problem for tool-using agents. It is a foundation for modern function calling, where API schemas and retrieval matter as much as the model's parametric knowledge.
 
 ### Program-Aided Language Models
 
@@ -296,7 +288,15 @@ _Luyu Gao et al., Carnegie Mellon, ICML 2023._
 
 Luyu Gao et al.'s [Program-Aided Language Models][pal] demonstrates that offloading reasoning to executable Python code works. The model generates code instead of natural-language chains and executes it through a runtime. That approach achieves high accuracy on math benchmarks.
 
-This paper is an early example of code-as-reasoning, the pattern behind code-writing agents and tool-use loops.
+This paper is an early example of code-as-reasoning, the pattern behind code-writing agents and tool-use loops. It is not an agent loop: the model writes one program, and the runtime executes it.
+
+### DSPy
+
+_Omar Khattab et al., Stanford NLP, ICLR 2024._
+
+[DSPy][dspy] is a programming model that replaces hand-crafted prompt templates with declarative modules and a compiler that optimizes entire pipelines automatically. A DSPy program declares signatures (input-output behavior) and composes them into modules (analogous to neural network layers). Teleprompters (optimizers) tune prompts and few-shot examples against a metric. After a few minutes of compilation, a few lines of DSPy outperform standard few-shot prompting by over 25% on GPT-3.5 and by 65% on Llama 2 13B Chat. The same programs beat pipelines built with expert-created demonstrations by up to 46%. The framework supports a broad ecosystem covering _retrieval-augmented generation_ pipelines, agent loops, and information extraction.
+
+Its programming-not-prompting model is a common way to build maintainable agent systems. DSPy treats compilation as a replacement for manual prompt engineering, the same instinct behind the harness section's emphasis on tooling over hand-tuned prompts.
 
 ## Model papers
 
@@ -308,15 +308,13 @@ _Ashish Vaswani et al., Google Brain, NeurIPS 2017._
 
 Ashish Vaswani et al.'s [Attention Is All You Need][attention] introduces the Transformer architecture: self-attention, multi-head attention, and positional encoding. It displaced recurrent networks and became a foundation for many LLMs.
 
-It is a foundational paper for modern LLMs, and many agent architectures are hard to understand without it.
-
 ### BERT
 
 _Jacob Devlin et al., Google, NAACL 2019._
 
 Jacob Devlin et al.'s [BERT][bert] establishes bidirectional pretraining with masked language modeling. It enables deep contextual understanding and sets benchmarks across 11 natural language processing tasks.
 
-This paper helped make pretraining the default approach. Its encoder architecture underpins many retrieval and classification components in agent systems.
+Its encoder architecture still underpins many retrieval and classification components in agent systems.
 
 ### Language Models are Few-Shot Learners
 
@@ -324,15 +322,13 @@ _Tom B. Brown et al., OpenAI, NeurIPS 2020._
 
 Tom B. Brown et al.'s [Language Models are Few-Shot Learners][gpt3] demonstrates that scaling to 175 billion parameters enables in-context learning from a few examples. It helped launch the LLM era and the foundation-model paradigm.
 
-The paper enabled a capability jump that helped make agents possible and is a widely referenced scaling result.
-
 ### Chinchilla
 
 _Jordan Hoffmann et al., DeepMind, NeurIPS 2022._
 
 Jordan Hoffmann et al.'s [Chinchilla][chinchilla] shows that most large language models were undertrained relative to their size. By scaling parameters and training data together, it derives compute-optimal training recipes and finds that a 70-billion-parameter model trained on more tokens can outperform a 280-billion-parameter model.
 
-The paper changed assumptions about model scaling and became a foundational result for compute-optimal training. It is the natural companion to the GPT-3 scaling story: bigger models help, but data and compute allocation matter as much as parameter count.
+It is the companion to the GPT-3 scaling story: bigger models help, but data and compute allocation matter as much as parameter count.
 
 ### Training Language Models to Follow Instructions with Human Feedback
 
@@ -340,15 +336,13 @@ _Long Ouyang et al., OpenAI, NeurIPS 2022._
 
 Long Ouyang et al.'s [Training Language Models to Follow Instructions with Human Feedback][instructgpt] introduces _reinforcement learning from human feedback_ (_RLHF_). RLHF combines supervised fine-tuning, reward modeling, and _proximal policy optimization_ (_PPO_) to align models with human intent. It is the method behind ChatGPT and many instruction-tuned models.
 
-This paper made capable models reliably follow instructions, a main reason that agent behavior is steerable.
-
 ### Direct Preference Optimization
 
 _Rafael Rafailov et al., Stanford, NeurIPS 2023._
 
 Rafael Rafailov et al.'s [Direct Preference Optimization][dpo] introduces _direct preference optimization_ (_DPO_), a method that replaces the reward-modeling stage of RLHF with a direct classification objective on preference pairs. It is simpler and more stable to train than PPO-based RLHF, and it avoids fitting a separate reward model.
 
-DPO became a common alignment method and a useful complement to InstructGPT's RLHF pipeline. It is the main alternative to read alongside the original RLHF paper when comparing alignment approaches.
+DPO became a common alignment method. When comparing alignment approaches, read it alongside the original RLHF paper.
 
 ### Constitutional AI
 
@@ -372,7 +366,7 @@ _Kimi Team, July 2025._
 
 The Kimi Team's [Kimi K2: Open Agentic Intelligence][kimi-k2] introduces a mixture-of-experts model with 1 trillion total parameters and 32 billion active parameters. It was pretrained on 15.5 trillion tokens with the MuonClip optimizer, which clips attention logits to keep training stable. Post-training uses a large-scale agentic data synthesis pipeline and a joint reinforcement learning stage in real and synthetic environments.
 
-Kimi K2 gives the section an open-weight agentic model. The Kimi Team reports state-of-the-art results among open non-reasoning models on agentic benchmarks, including 66.1 on τ²-Bench and 65.8 on SWE-bench Verified. It is a useful case study in training a model for tool use rather than treating agentic ability as an emergent side effect.
+Kimi K2 gives the section an open-weight agentic model. The Kimi Team reports state-of-the-art results among open non-reasoning models on agentic benchmarks, including 66.1 on τ²-Bench and 65.8 on SWE-bench Verified. It is a case study in training a model for tool use rather than treating agentic ability as an emergent side effect.
 
 ## Agent architectures and systems
 
@@ -384,15 +378,15 @@ _Theodore Sumers et al., TMLR, 2024._
 
 Theodore Sumers et al.'s [Cognitive Architectures for Language Agents][coala] introduces _cognitive architectures for language agents_ (_CoALA_), a framework organized around memory modules, action spaces, and a decision-making loop. It separates working memory, episodic memory, semantic memory, and procedural memory. It maps them to agent capabilities.
 
-CoALA gives a vocabulary for comparing agent designs and for reasoning about memory, planning, and action. It is a useful conceptual layer above individual agent systems, and it pairs well with the memory-focused systems in this section.
+CoALA gives a vocabulary for comparing agent designs and for reasoning about memory, planning, and action. It is a conceptual layer above individual agent systems, and it pairs well with the memory-focused systems in this section.
 
 ### SWE-agent
 
 _John Yang et al., Princeton, NeurIPS 2024._
 
-John Yang et al.'s [SWE-agent][swe-agent] introduces the _agent-computer interface_, the boundary through which an agent perceives and acts on a computer. It gives an agent a purpose-built shell for viewing, editing, and testing files, and many coding agents have adopted that design. SWE-bench, the software engineering benchmark it was built for, is a widely used measure for evaluating them.
+John Yang et al.'s [SWE-agent][swe-agent] introduces the _agent-computer interface_, the boundary through which an agent perceives and acts on a computer. It gives an agent a purpose-built shell for viewing, editing, and testing files, and many coding agents have adopted that design. SWE-bench, the software engineering benchmark that it was built for, is a widely used measure for evaluating them.
 
-The name has since spread beyond software engineering, and later work on _graphical user interface_ and computer-use agents adopts it for the same purpose.
+The _agent-computer interface_ term has since spread beyond software engineering, and later work on _graphical user interface_ and computer-use agents adopts it for the same purpose.
 
 ### OpenHands
 
@@ -400,15 +394,15 @@ _Xingyao Wang et al., ICLR 2025._
 
 Xingyao Wang et al.'s [OpenHands][openhands] is an open platform for AI software developers. It gives an agent a sandboxed runtime with a shell, a code editor, a browser, and a shared file system. It also supplies an evaluation harness across software engineering, web browsing, and general assistant tasks. It is released under the MIT license and is built as a community project.
 
-OpenHands is the systems counterpart to SWE-agent: where SWE-agent defines the agent-computer interface, OpenHands packages that interface into a reusable platform. It is also a useful reference for how much of a coding agent is infrastructure rather than model behavior.
+OpenHands is the systems counterpart to SWE-agent: where SWE-agent defines the agent-computer interface, OpenHands packages that interface into a reusable platform. It is also a reference for how much of a coding agent is infrastructure rather than model behavior.
 
 ### Generative Agents
 
-_Joon Sung Park et al., Stanford, User Interface Software and Technology (UIST), 2023._
+_Joon Sung Park et al., Stanford, User Interface Software and Technology, 2023._
 
-Joon Sung Park et al.'s [Generative Agents][gen-agents] is an influential simulation. It populates a virtual town with 25 agents exhibiting believable social behavior. The behavior is driven by an append-only memory stream, a three-factor retrieval function, reflection, and planning. The memory architecture has heavily influenced long-term memory designs in production agent systems.
+Joon Sung Park et al.'s [Generative Agents][gen-agents] is an influential simulation. It populates a virtual town with 25 agents exhibiting believable social behavior. The behavior is driven by an append-only memory stream, a three-factor retrieval function, reflection, and planning.
 
-The architecture it describes appears in many long-horizon agent products, and the paper remains central to work on agent memory.
+The architecture it describes appears in many long-horizon agent products, and the paper remains a reference on agent memory.
 
 ### MemGPT
 
@@ -444,7 +438,7 @@ Agentless resolved 32% of SWE-bench Lite issues at $0.70 per issue, the best res
 
 ## Safety and governance
 
-These six documents frame how agents are governed, from provider policy to independent and legal frameworks. The first four are provider guidance. OpenAI and Anthropic cover production governance and trustworthy practice; Anthropic's Responsible Scaling Policy covers frontier development; and OpenAI's Model Spec covers model behavior. The _National Institute of Standards and Technology_ (_NIST_) supplies an independent risk vocabulary through its AI Risk Management Framework, and the EU AI Act sets the binding legal baseline. Read together, they are the policy layer around a production agent.
+These documents frame how agents are governed, from provider policy to independent and legal frameworks. The provider documents come first. OpenAI and Anthropic cover production governance and trustworthy practice; Anthropic's Responsible Scaling Policy covers frontier development; and OpenAI's Model Spec covers model behavior. The _National Institute of Standards and Technology_ (_NIST_) supplies an independent risk vocabulary through its AI Risk Management Framework, and the EU AI Act sets the binding legal baseline. Read together, they are the policy layer around a production agent.
 
 ### Practices for Governing Agentic AI Systems
 
@@ -460,7 +454,7 @@ _Anthropic, April 2026._
 
 Anthropic's [Trustworthy Agents in Practice][anthropic-trustworthy] sets out five principles for trustworthy agents: keeping humans in control, aligning with human values, securing agents' interactions, maintaining transparency, and protecting privacy. It applies them to product decisions—permissions and approvals, defenses against prompt injection, and choices about which tools and data an agent can reach.
 
-It complements the governance guide with a focus on security and privacy. Together the two cover the provider-side guardrail layer, though neither is a substitute for independent security review.
+It complements the governance guide with a focus on security and privacy. Together they cover the provider-side guardrail layer, though neither is a substitute for independent security review.
 
 ### Responsible Scaling Policy
 
@@ -468,7 +462,7 @@ _Anthropic, 2023; updated through version 3.4 in July 2026._
 
 Anthropic's [Responsible Scaling Policy][anthropic-rsp] defines the framework for assessing and mitigating risks across four AI Safety Levels. It covers deployment thresholds, evaluation requirements, security measures, and governance processes. The original September 2023 policy has been refined continuously through version 3.4.
 
-It offers important background for understanding the safety constraints shaping frontier agent development.
+It is the reference document for Anthropic's frontier deployment thresholds.
 
 ### Model Spec
 
@@ -484,7 +478,7 @@ _NIST, 2023; Generative AI Profile, 2024._
 
 NIST's [AI Risk Management Framework][nist-ai-rmf] is a voluntary framework for managing AI risk across design, development, deployment, and use. It organizes the work into four functions: Govern, Map, Measure, and Manage. The 2024 Generative AI Profile adds risks specific to generative systems, including hallucination, information integrity, and data privacy.
 
-The framework supplies an independent vocabulary for the governance layer that each provider's policies describe from its own point of view. It is widely used as the organizing structure for enterprise AI risk programs.
+The framework supplies an independent vocabulary for the governance layer that each provider's policies describe from its own point of view. It is the common organizing structure for enterprise AI risk programs.
 
 ### EU AI Act
 
@@ -504,7 +498,7 @@ _Simon Willison, simonwillison.net, June 2025._
 
 Simon Willison's [lethal trifecta][lethal-trifecta] describes the combination that enables prompt-injection data theft: access to private data, exposure to untrusted content, and the ability to communicate externally. An agent that combines all three can be tricked into sending private data to an attacker.
 
-The post is a useful threat-model heuristic rather than a complete defense. Its practical advice is to break at least one leg of the trifecta and to treat prompt injection as an architectural problem, not a prompt-writing problem.
+The post is a threat-model heuristic rather than a complete defense. Its practical advice is to break at least one leg of the trifecta and to treat prompt injection as an architectural problem, not a prompt-writing problem.
 
 ### Design Patterns for Securing LLM Agents against Prompt Injections
 
@@ -528,11 +522,11 @@ _OWASP, 2025._
 
 The [OWASP Top 10 for LLM Applications][owasp-llm-top-10] catalogs the main security risks for LLM systems, including prompt injection, sensitive information disclosure, supply chain risks, data poisoning, and excessive agency. It maps each risk to mitigation guidance and examples.
 
-It is a checklist rather than an agent-specific design method, but it is a useful baseline for threat modeling and security review. Use it alongside the lethal-trifecta heuristic and the design-patterns paper.
+It is a checklist rather than an agent-specific design method, but it is a baseline for threat modeling and security review. Use it alongside the lethal-trifecta heuristic and the design-patterns paper.
 
 ## Protocols and standards
 
-Five standards define how agents reach the world beyond their context window. The Model Context Protocol connects an assistant to tools and data. The Agent2Agent Protocol lets independent agents discover and coordinate with each other. The Agent Client Protocol connects editors and _integrated development environments_ (_IDEs_) to coding agents. The `AGENTS.md` file defines how a coding agent learns what a codebase requires, and Agent Skills package reusable expertise so any agent can load and apply it. Where the safety section addresses what agents can do, the standards define how agents connect.
+The following standards define how agents reach the world beyond their context window. The Model Context Protocol connects an assistant to tools and data. The Agent2Agent Protocol lets independent agents discover and coordinate with each other. The Agent Client Protocol connects editors and _integrated development environments_ (_IDEs_) to coding agents. The `AGENTS.md` file defines how a coding agent learns what a codebase requires, and Agent Skills package reusable expertise so any agent can load and apply it. Where the safety section addresses what agents can do, the standards define how agents connect.
 
 ### Model Context Protocol
 
@@ -540,21 +534,19 @@ _Anthropic, November 2024._
 
 Anthropic's [Model Context Protocol][mcp] is the open protocol that standardizes how assistants connect to tools, data sources, and services. It uses a client-server architecture. It has become a common standard for agent-tool integration, adopted by OpenAI, Google, and major IDEs. Anthropic donated it to the Agentic AI Foundation, a directed fund under the Linux Foundation, in December 2025. It is stewarded alongside the Agent2Agent Protocol. The specification defines transports, resource templates, tool annotations, and security boundaries.
 
-It is often described as a de facto common protocol for agent integration. Ecosystem adoption has made it one of the main ways agents reach the outside world.
-
 ### Agent2Agent Protocol
 
 _Google, April 2025._
 
-Google's [_Agent2Agent Protocol_ (_A2A_)][a2a] is an open protocol for communication between independent agents. Each agent publishes an _Agent Card_, a machine-readable description of its skills and endpoints. Client agents delegate tasks through a defined lifecycle with streaming updates. It launched with more than 50 partners and, by August 2026, had drawn support from more than 150 organizations.
+Google's [_Agent2Agent Protocol_ (_A2A_)][a2a] is an open protocol for communication between independent agents. Each agent publishes an _Agent Card_, a machine-readable description of its skills and endpoints. Client agents delegate tasks through a defined lifecycle with streaming updates.
 
-In June 2025, Google donated the protocol to the Linux Foundation, where Amazon Web Services, Cisco, Microsoft, Salesforce, SAP, and ServiceNow steward it under neutral governance. The protocol reached a stable v1.0 in March 2026. In August 2026, it joined the Agentic AI Foundation as a Growth Stage project alongside the Model Context Protocol and the `AGENTS.md` file. It fills the layer MCP does not: where MCP connects an agent to tools and data, A2A lets agents discover each other and hand work across frameworks and organizational boundaries.
+In June 2025, Google donated the protocol to the Linux Foundation. The protocol reached a stable v1.0 in March 2026. The Agentic AI Foundation hosts it alongside the Model Context Protocol and the `AGENTS.md` file. It fills the layer MCP does not: where MCP connects an agent to tools and data, A2A lets agents discover each other and hand work across frameworks and organizational boundaries.
 
 ### The `AGENTS.md` file
 
 _OpenAI, August 2025._
 
-The [`AGENTS.md` file][agents-md] is a lightweight convention for repository-level instructions that coding agents can discover and follow. It covers conventions, architecture decisions, testing requirements, and workflows. It's supported by Cursor, Windsurf, GitHub Copilot, and other agentic coding tools. OpenAI contributed it to the Agentic AI Foundation as a founding project in December 2025, alongside the Model Context Protocol and Block's goose. If no `CLAUDE.md` or `CLAUDE.local.md` file is present, Claude Code can read it too. To load both files, change the project instructions setting. Reading the `AGENTS.md` file directly requires v2.1.277 or later.
+The [`AGENTS.md` file][agents-md] is a lightweight convention for repository-level instructions that coding agents can discover and follow. It covers conventions, architecture decisions, testing requirements, and workflows. It's supported by Cursor, Windsurf, GitHub Copilot, and other agentic coding tools. OpenAI contributed it to the Agentic AI Foundation as a founding project in December 2025, alongside the Model Context Protocol and Block's goose. If no `CLAUDE.md` or `CLAUDE.local.md` file is present, Claude Code can read it too. To load both files, set **Project instructions** to `claude-md-and-agents-md`. Reading the `AGENTS.md` file directly requires Claude Code v2.1.277 or later.
 
 It's a convention for telling an agent how a specific codebase works. The file makes those instructions discoverable to agents.
 
@@ -562,11 +554,11 @@ It's a convention for telling an agent how a specific codebase works. The file m
 
 _Barry Zhang, Keith Lazuka, and Mahesh Murag, Anthropic, October 2025._
 
-Anthropic's [Equipping agents for the real world with Agent Skills][agent-skills] introduces _Agent Skills_: folders of instructions, scripts, and resources that an agent discovers and loads on demand. A skill centers on a `SKILL.md` file whose metadata header carries a name and description. The format rests on progressive disclosure. Metadata loads at startup. The body loads when a task triggers the skill. Bundled references and executable scripts load only as needed. Scripts offload deterministic work from token generation to code. In December 2025, Anthropic published the [Agent Skills specification][skills-spec] as an open standard.
+Anthropic's [Equipping agents for the real world with Agent Skills][agent-skills] introduces _Agent Skills_: folders of instructions, scripts, and resources that an agent discovers and loads on demand. A skill centers on a `SKILL.md` file whose frontmatter carries a name and description. The format rests on progressive disclosure. Metadata loads at startup. The body loads when a task triggers the skill. Bundled references and executable scripts load only as needed. Scripts offload deterministic work from token generation to code. In December 2025, Anthropic published the [Agent Skills specification][skills-spec] as an open standard.
 
 The post is also the entry point to the craft of building skills. The [Skill authoring](#skill-authoring) section collects the references for writing skills.
 
-On October 16, 2025, Simon Willison wrote in [Claude Skills are awesome, maybe a bigger deal than MCP][willison-skills] that skills are simple because the model and its harness handle the hard parts. By the time Anthropic published the standard, Microsoft had already adopted Agent Skills in VS Code and GitHub, and Cursor, goose, Amp, and opencode support the format. In October 2026, Anthropic donated the standard to the Agentic AI Foundation, which already stewards MCP, A2A, and the `AGENTS.md` file. Skills join those projects as shared interfaces, making reusable capability portable.
+On October 16, 2025, Simon Willison wrote in [Claude Skills are awesome, maybe a bigger deal than MCP][willison-skills] that skills are simple because the model and its harness handle the hard parts. By the time Anthropic published the standard, Microsoft had already adopted Agent Skills in Visual Studio Code and GitHub, and Cursor, goose, Amp, and opencode support the format. In October 2026, Anthropic donated the standard to the Agentic AI Foundation, which already stewards MCP, A2A, and the `AGENTS.md` file. Skills join those projects as shared interfaces, making reusable capability portable.
 
 ### Agent Client Protocol
 
@@ -580,7 +572,7 @@ It fills the layer that MCP and A2A leave open. MCP connects an agent to tools a
 
 The protocols section defines what a skill is. This section collects the references for writing skills.
 
-Start with the standard's [Best practices for skill creators][skills-creation] and Anthropic's [Skill authoring best practices][anthropic-skill-authoring]. They cover structure, triggering, and context budgets. Anthropic's `skill-creator` tooling adds testing and benchmarking. The following entries cover the harness documentation, the prompt guides, and the context research. The discipline matches the preceding engineering guides: start from evaluation, structure for scale, and iterate against how the agent actually uses the skill.
+Start with the standard's [Best practices for skill creators][skills-creation] and Anthropic's [Skill authoring best practices][anthropic-skill-authoring]. They cover structure, triggering, and context budgets. Anthropic's `skill-creator` tooling adds testing and benchmarking. The following entries cover the harness documentation, the prompt guides, and the context research. The discipline matches the preceding engineering guides: start from evaluation, structure for growth, and iterate against how the agent actually uses the skill.
 
 ### Claude Code documentation
 
@@ -608,7 +600,7 @@ Chroma's [Context rot][chroma-context-rot] provides evidence for progressive dis
 
 ## The books
 
-If the papers give the field its immediate ideas, these three books give it a durable foundation. _AI Engineering_ is the practitioner's guide to the full lifecycle of building and running these systems, and it's frequently recommended for engineers building agents. _Artificial Intelligence: A Modern Approach_ is widely considered a standard AI textbook, which rigorously treats the concepts that agents build on. _AI Snake Oil_ is the skeptical account: it separates real advances from claims that do not hold up. Two are for building and understanding. The third is for judgment. All three are intended to outlast any single generation of tools.
+If the papers give the field its immediate ideas, these books give it a durable foundation. _AI Engineering_ is the practitioner's guide to the full lifecycle of building and running these systems. _Artificial Intelligence: A Modern Approach_ is a standard AI textbook, which rigorously treats the concepts that agents build on. _AI Snake Oil_ is the skeptical account: it separates real advances from claims that do not hold up. _AI Engineering_ and _Artificial Intelligence: A Modern Approach_ are for building and understanding. _AI Snake Oil_ is for judgment. All are intended to outlast any single generation of tools.
 
 ### AI Engineering
 
@@ -622,9 +614,7 @@ It was the most-read book on the O'Reilly platform in 2025, according to the aut
 
 _Stuart Russell and Peter Norvig, fourth edition, 2020, Pearson._
 
-Stuart Russell and Peter Norvig's [Artificial Intelligence: A Modern Approach][aima] is a widely used AI textbook. It covers search, planning, knowledge representation, probabilistic reasoning, reinforcement learning, and natural language processing. The chapters on search, planning, and multi-agent systems remain directly relevant to agent architecture.
-
-It underpins many concepts that agents build on and is often cited as a foundational text.
+Stuart Russell and Peter Norvig's [Artificial Intelligence: A Modern Approach][aima] is a standard AI textbook. It covers search, planning, knowledge representation, probabilistic reasoning, reinforcement learning, and natural language processing. The chapters on search, planning, and multi-agent systems remain directly relevant to agent architecture.
 
 ### AI Snake Oil
 
@@ -638,13 +628,13 @@ The book is the critical counterpoint to the capability claims elsewhere in this
 
 This is a curated collection, not a systematic survey. Sources were selected from the reading lists of the Stanford and Berkeley courses cited here, recurring citations in provider engineering guides, and practitioner reading lists. Inclusion means a source contributes a distinct idea or is widely relied on; it does not mean every claim in it has been independently replicated.
 
-Use this rough scale when weighing an entry's claims:
+When weighing an entry's claims, use this rough scale:
 
 - **A.** The claim rests on peer-reviewed or independently replicated work.
 - **B.** The claim rests on a production case study or a provider-reported benchmark.
 - **C.** The claim comes from a practitioner essay, pattern, or anecdote.
 
-Where a claim depends on a provider's own benchmark or deployment, the entry identifies it as such. Stanford's [Engineering AI Agents][cs329z] course, as of its Fall 2026 syllabus, assigns more than 10 of the sources here. As of its Fall 2024 syllabus, UC Berkeley's [Large Language Model Agents][berkeley-mooc] course assigned five across its overview, coding, robotics, and safety weeks. It is a _massive open online course_.
+Where a claim depends on a provider's own benchmark or deployment, the entry identifies it as such. Stanford's [Engineering AI Agents][cs329z] course, as of its 2026 syllabus, assigns many of the sources here. As of its 2024 syllabus, UC Berkeley's [Large Language Model Agents][berkeley-mooc] course assigned several across its overview, coding, robotics, and safety weeks. It is a _massive open online course_.
 
 [anthropic-agents]: https://www.anthropic.com/engineering/building-effective-agents "Building effective agents"
 [simon-willison]: https://simonwillison.net/2024/Dec/20/building-effective-agents/ "Building effective agents"
@@ -668,6 +658,8 @@ Where a claim depends on a provider's own benchmark or deployment, the entry ide
 [agents-matter]: https://arxiv.org/abs/2407.01502 "AI Agents That Matter"
 [demystifying-evals]: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents "Demystifying evals for AI agents"
 [terminal-bench]: https://arxiv.org/abs/2601.11868 "Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces"
+[terminal-bench-2-1]: https://www.tbench.ai/blog/terminal-bench-2-1 "Terminal-Bench 2.1"
+[terminal-bench-blog]: https://www.tbench.ai/blog "Terminal-Bench blog"
 [tau2-bench]: https://arxiv.org/abs/2506.07982 "τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment"
 [weng]: https://lilianweng.github.io/posts/2023-06-23-agent/ "LLM Powered Autonomous Agents"
 [cot]: https://arxiv.org/abs/2201.11903 "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models"
